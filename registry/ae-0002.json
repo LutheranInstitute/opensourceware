@@ -1,0 +1,58 @@
+{
+  "$schema": "../schema/ae.osw.entry-0.1.json",
+  "code": "æ+0002",
+  "name": "SALA AE://MOTION_PICTURES",
+  "aliases": [
+    "æ://motion_pictures",
+    "molt.photos",
+    "la sala de wætz y Asimov"
+  ],
+  "kind": "site",
+  "summary": {
+    "es": "La sala de cine de Yael: películas narradas por wætz (F2) y Asimov (M2), con recibo de cada una.",
+    "en": "Yael's film room: films narrated by wætz (F2) and Asimov (M2), each with its receipt."
+  },
+  "repo": "https://github.com/LutheranInstitute/molt-photos",
+  "url": "https://lutheraninstitute.github.io/molt-photos/",
+  "licenses": [
+    {
+      "spdx": "GPL-3.0-or-later",
+      "applies_to": "code (index.html, assets/*.js|css, sw.js, tools/)"
+    },
+    {
+      "spdx": "CC-BY-SA-4.0",
+      "applies_to": "films by default (video, posters, captions, scripts); exceptions are named per film"
+    }
+  ],
+  "authors": [
+    {
+      "name": "Yael Méndez",
+      "role": "author · principal",
+      "url": "https://github.com/MYaelMendez"
+    },
+    {
+      "name": "Lutheran Institute (Instituto Luterano Latinoamericano)",
+      "role": "publisher",
+      "url": "https://github.com/LutheranInstitute"
+    }
+  ],
+  "attribution": "æ://motion_pictures · Yael Méndez · Lutheran Institute",
+  "upstream": [
+    {
+      "name": "tiny-voca-latam (voices wætz F2, Asimov M2)",
+      "spdx": "GPL-3.0-or-later",
+      "url": "https://github.com/LutheranInstitute/tiny-voca-latam"
+    }
+  ],
+  "created": "2026-11-29",
+  "registered": "2026-11-30",
+  "status": "provisional",
+  "provenance": {
+    "repo": "https://github.com/LutheranInstitute/molt-photos",
+    "ref": "main",
+    "commit": "c6ca574696818d8b2289a8601e63b1135857e4ef",
+    "observed": "2026-11-30"
+  },
+  "approved_by_principal": false,
+  "notes": "The repository README marks its license split as a pending decision by Yael ('decisión pendiente de Yael')."
+}

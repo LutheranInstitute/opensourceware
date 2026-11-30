@@ -1,0 +1,169 @@
+<!doctype html>
+<!-- OPENSOURCEWARE registry viewer · SPDX-License-Identifier: MIT · © 2026 Yael Méndez · Lutheran Institute (OPENSOURCEWARE) -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>#OPENSOURCEWARE · registro æ</title>
+<meta name="description" content="El Unicode de #opensourceware: cada obra abierta recibe un código æ estable, un manifiesto y su licencia.">
+<meta name="theme-color" content="#f3eee3">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<style>
+@font-face{font-family:"Cond";src:url(fonts/NimbusSansNarrow-Bold.otf) format("opentype");font-weight:700;font-display:swap}
+@font-face{font-family:"Mono";src:url(fonts/JetBrainsMono.ttf) format("truetype");font-display:swap}
+:root{--paper:#f3eee3;--ink:#111;--mute:#5d5a54;--y:#f0be28;--b:#2864d2;--g:#32a050;--line:3px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+a{color:inherit}
+.mono,code,.kick,.code,.lic,.pr,.meta,.links a{font-family:"Mono",ui-monospace,Menlo,monospace}
+h1,h2,h3{font-family:"Cond","Arial Narrow",sans-serif;font-weight:700;text-transform:uppercase;line-height:.92;margin:0}
+main,footer{max-width:880px;margin:0 auto;padding:0 16px}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--paper);border-bottom:var(--line) solid var(--ink)}
+.mark{display:grid;grid-template-columns:14px auto;grid-template-rows:repeat(3,14px);gap:3px 8px;text-decoration:none;align-items:center}
+.mark .sq{width:14px;height:14px;grid-column:1}.sq.y{background:var(--y)}.sq.b{background:var(--b)}.sq.g{background:var(--g)}
+.mark b{grid-column:2;grid-row:1/4;font:700 30px/1 system-ui,sans-serif}
+.addr{flex:1;min-width:0;font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.pr{font-size:12px;color:var(--mute);white-space:nowrap}
+.kick{font-size:13px;color:var(--mute);margin:22px 0 8px}
+.hero h1{font-size:clamp(46px,15.5vw,132px);overflow-wrap:anywhere}
+.lede{font-size:17px;max-width:38em;margin:14px 0 6px}
+.ink{width:100%;height:36px;margin:8px 0}.ink path{fill:none;stroke:var(--ink);stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linecap:round}
+section{margin:32px 0}
+h2{font-size:clamp(36px,11vw,72px);border-bottom:var(--line) solid var(--ink);padding-bottom:6px}
+h2 small{display:block;font:13px/1.4 "Mono",monospace;text-transform:none;color:var(--mute);margin-top:6px}
+.list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.entry{border:var(--line) solid var(--ink);background:#fbf8f2;min-width:0}
+.entry>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;width:100%;padding:12px;cursor:pointer}
+.entry>button:focus-visible{outline:3px solid var(--b);outline-offset:-6px}
+.code{justify-self:start;font-weight:700;font-size:15px;border:2px solid var(--ink);padding:4px 6px;background:var(--paper);white-space:nowrap}
+.entry.k-registry .code,.entry.k-mark .code{background:var(--y)}
+.entry.k-site .code,.entry.k-film .code{background:var(--b);color:#fff}
+.entry.k-model .code,.entry.k-software .code,.entry.k-dataset .code{background:var(--g);color:#fff}
+.entry h3{font-size:clamp(26px,7.6vw,38px);min-width:0;overflow-wrap:break-word}
+.meta{font-size:12px;color:var(--mute);overflow-wrap:anywhere}
+.lic{display:flex;flex-wrap:wrap;gap:6px}
+.lic span{font-size:11px;font-weight:700;border:2px solid var(--ink);padding:2px 6px;background:#fff}
+.detail{border-top:2px solid var(--ink);padding:10px 12px 12px;font-size:14px}
+.detail[hidden]{display:none}
+.detail p{margin:0 0 8px}
+.detail dl{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;margin:8px 0 0}
+.detail dt{font:700 11px "Mono",monospace;text-transform:uppercase;color:var(--mute);margin-top:6px}
+.detail dd{margin:0;overflow-wrap:anywhere;font-size:13px}
+.detail dd code{font-size:12px;word-break:break-all}
+.lede code{white-space:nowrap}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.links a{font-size:12px;font-weight:700;text-decoration:none;border:2px solid var(--ink);padding:3px 8px;background:#fff;overflow-wrap:anywhere}
+.links a:hover{background:var(--y)}
+.status{display:inline-block;font:700 11px "Mono",monospace;border:2px dashed var(--ink);padding:1px 6px;margin-left:4px}
+.rules{margin:12px 0 0;padding-left:1.2em;max-width:40em}
+.rules li{margin:4px 0}
+.blocks{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}
+.blocks td{border-top:1px solid #0003;padding:6px 4px;vertical-align:top;overflow-wrap:anywhere}
+.blocks td:first-child{font-family:"Mono",monospace;white-space:nowrap;font-size:12px}
+.err{border:var(--line) solid #b00;padding:10px;background:#fff}
+footer{border-top:var(--line) solid var(--ink);margin-top:40px;padding:18px 16px 40px;font-size:13px}
+footer p{margin:6px 0}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="./" aria-label="æ"><i class="sq y"></i><i class="sq b"></i><i class="sq g"></i><b>æ</b></a>
+  <span class="addr">æ://opensourceware</span>
+  <span class="pr">&gt;_ v0.1</span>
+</header>
+<main>
+  <section class="hero">
+    <p class="kick">Lutheran Institute · #opensourcesince1517</p>
+    <h1>#OPEN&shy;SOURCE&shy;WARE</h1>
+    <svg class="ink" viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true"><path d="M2 26 C60 6 90 32 140 18 S230 4 270 22 S350 30 398 10"/></svg>
+    <p class="lede"><b>El Unicode de #opensourceware.</b> Unicode no es dueño de las letras: les da un número estable, para todos. Aquí cada obra abierta recibe su <b>código æ</b>, su <b>manifiesto</b> y su <b>licencia</b>.</p>
+    <p class="meta">EN · The Unicode of #opensourceware: every open work gets a stable æ code, a manifest and its license. · MIT es la punta del iceberg.</p>
+  </section>
+
+  <section id="registro">
+    <h2>Registro<small id="count">cargando registry/registry.json…</small></h2>
+    <ol class="list" id="list"></ol>
+    <noscript><p class="err">Sin JavaScript: lee <a href="registry/registry.json">registry/registry.json</a>.</p></noscript>
+  </section>
+
+  <section id="reglas">
+    <h2>Estabilidad<small>stability policy · modelo: Unicode</small></h2>
+    <ol class="rules">
+      <li>Un código <code>æ+XXXX</code> se asigna <b>una vez</b>: nunca se reasigna ni se reutiliza.</li>
+      <li>Las entradas no se borran: se marcan <code>deprecated</code>.</li>
+      <li>Los nombres pueden ganar <b>alias</b>; el código nunca cambia.</li>
+      <li><i>Evidence ≠ Authority</i>: la evidencia informa, <b>Yael decide</b>. El humano es la raíz.</li>
+    </ol>
+    <table class="blocks" id="blocks"></table>
+  </section>
+
+  <section id="registrar">
+    <h2>Registrar<small>how to register a work</small></h2>
+    <p class="lede">Un pull request que agrega <code>registry/ae-XXXX.json</code> y su fila en <code>registry.json</code>, en estado <code>provisional</code>. El validador corre en cada PR; Yael aprueba.</p>
+    <div class="links">
+      <a href="https://github.com/LutheranInstitute/opensourceware">repo</a>
+      <a href="https://github.com/LutheranInstitute/opensourceware/blob/main/SPEC.md">SPEC v0.1</a>
+      <a href="https://github.com/LutheranInstitute/opensourceware/blob/main/HISTORY.md">historia</a>
+      <a href="https://lutheraninstitute.github.io/molt-photos/films/opensourcesince1517-es/">película #opensourcesince1517</a>
+      <a href="registry/registry.json">registry.json</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <p><b>Make something agents want.</b> · æ · #opensourceware</p>
+  <p class="meta">© 2026 Yael Méndez · Lutheran Institute (OPENSOURCEWARE) · código MIT · documentos y datos CC BY 4.0 · favicon æ dude CC BY 4.0 · fuentes: Nimbus Sans Narrow (URW, AGPL-3.0 + font exception), JetBrains Mono (OFL-1.1)</p>
+</footer>
+<script>
+(function(){
+  "use strict";
+  var list=document.getElementById("list"), count=document.getElementById("count");
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+  function link(href,text){var a=el("a",null,text);a.href=href;a.rel="noopener";return a;}
+  function dd(dl,label,node){dl.appendChild(el("dt",null,label));var d=el("dd");if(typeof node==="string")d.textContent=node;else d.appendChild(node);dl.appendChild(d);}
+  function detail(box,row){
+    fetch(row.file).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(e){
+      box.textContent="";
+      if(e.summary){box.appendChild(el("p",null,e.summary.es||""));if(e.summary.en)box.appendChild(el("p","meta",e.summary.en));}
+      var dl=el("dl");
+      if(e.aliases&&e.aliases.length)dd(dl,"alias",e.aliases.join(" · "));
+      dd(dl,"licencias",e.licenses.map(function(l){return l.spdx+" — "+l.applies_to;}).join("\n"));
+      dd(dl,"atribución",e.attribution);
+      dd(dl,"autores",e.authors.map(function(a){return a.name+(a.role?" ("+a.role+")":"");}).join(" · "));
+      if(e.upstream&&e.upstream.length)dd(dl,"upstream",e.upstream.map(function(u){return u.name+" · "+u.spdx;}).join("\n"));
+      dd(dl,"creado · registrado",e.created+(e.registered?" · "+e.registered:""));
+      var p=e.provenance||{}, c;
+      if(p.commit&&p.repo){c=link(p.repo+"/commit/"+p.commit,p.ref+" @ "+p.commit.slice(0,12));c.title=p.commit;c.className="mono";}else{c=el("span",null,p.ref+" · "+(p.note||"self"));}
+      dd(dl,"procedencia",c);
+      (p.files||[]).forEach(function(f){dd(dl,"sha-256 · "+f.path,el("code",null,f.sha256.slice(0,32)+"\n"+f.sha256.slice(32)));});
+      dd(dl,"aprobado por Yael",e.approved_by_principal?"sí":"todavía no (provisional)");
+      Array.prototype.forEach.call(dl.querySelectorAll("dd"),function(d){d.style.whiteSpace="pre-line";});
+      box.appendChild(dl);
+      var ln=el("div","links");
+      if(e.url)ln.appendChild(link(e.url,"ver"));
+      if(e.repo)ln.appendChild(link(e.repo,"repo"));
+      ln.appendChild(link(row.file,"manifiesto json"));
+      box.appendChild(ln);
+    }).catch(function(err){box.textContent="No se pudo leer "+row.file+" ("+err.message+")";});
+  }
+  fetch("registry/registry.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(reg){
+    count.textContent=reg.entries.length+" obras · "+reg.version+" · actualizado "+reg.updated;
+    reg.entries.forEach(function(row,i){
+      var li=el("li","entry k-"+row.kind), b=el("button"), box=el("div","detail");
+      box.hidden=true; box.id="d"+i; b.setAttribute("aria-expanded","false"); b.setAttribute("aria-controls",box.id);
+      b.appendChild(el("span","code",row.code));
+      var h=el("h3");row.name.split(/(?<=[\/_])/).forEach(function(part,j){if(j)h.appendChild(document.createElement("wbr"));h.appendChild(document.createTextNode(part));});b.appendChild(h);
+      var m=el("span","meta",row.kind+" ");m.appendChild(el("span","status",row.status));b.appendChild(m);
+      var lic=el("span","lic");row.licenses.forEach(function(s){lic.appendChild(el("span",null,s));});b.appendChild(lic);
+      b.addEventListener("click",function(){var open=box.hidden;box.hidden=!open;b.setAttribute("aria-expanded",String(open));if(open&&!box.dataset.loaded){box.dataset.loaded="1";box.textContent="…";detail(box,row);}});
+      li.appendChild(b);li.appendChild(box);list.appendChild(li);
+    });
+    var t=document.getElementById("blocks");
+    (reg.blocks||[]).forEach(function(bl){var tr=el("tr");tr.appendChild(el("td",null,bl.first+"–"+bl.last));tr.appendChild(el("td",null,bl.name+(bl.kinds.length?" · "+bl.kinds.join(", "):"")));t.appendChild(tr);});
+  }).catch(function(err){count.textContent="";var p=el("p","err","No se pudo cargar registry/registry.json ("+err.message+").");list.parentNode.appendChild(p);});
+})();
+</script>
+</body>
+</html>

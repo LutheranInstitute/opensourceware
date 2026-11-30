@@ -1,0 +1,145 @@
+{
+  "format": "ae.osw.registry 0.1 (draft)",
+  "name": "OPENSOURCEWARE REGISTRY",
+  "spec": "SPEC.md",
+  "version": "0.1-draft",
+  "updated": "2026-11-30",
+  "blocks": [
+    {
+      "first": "æ+0000",
+      "last": "æ+00FF",
+      "name": "Founding block · Registro y marcas",
+      "kinds": [
+        "registry",
+        "mark"
+      ],
+      "note": "The registry, its marks and the founding works registered with it at genesis (any kind)."
+    },
+    {
+      "first": "æ+0100",
+      "last": "æ+01FF",
+      "name": "Sites & salas",
+      "kinds": [
+        "site"
+      ]
+    },
+    {
+      "first": "æ+0200",
+      "last": "æ+02FF",
+      "name": "Films & motion pictures",
+      "kinds": [
+        "film"
+      ]
+    },
+    {
+      "first": "æ+0300",
+      "last": "æ+03FF",
+      "name": "Software & tools",
+      "kinds": [
+        "software"
+      ]
+    },
+    {
+      "first": "æ+0400",
+      "last": "æ+04FF",
+      "name": "Models, voices & datasets",
+      "kinds": [
+        "model",
+        "dataset"
+      ]
+    },
+    {
+      "first": "æ+0500",
+      "last": "æ+05FF",
+      "name": "Courses & teaching",
+      "kinds": [
+        "course"
+      ]
+    },
+    {
+      "first": "æ+0600",
+      "last": "æ+06FF",
+      "name": "Documents & texts",
+      "kinds": [
+        "document"
+      ]
+    },
+    {
+      "first": "æ+0700",
+      "last": "æ+FFFF",
+      "name": "Unallocated",
+      "kinds": []
+    }
+  ],
+  "entries": [
+    {
+      "code": "æ+0000",
+      "name": "OPENSOURCEWARE REGISTRY",
+      "kind": "registry",
+      "status": "provisional",
+      "licenses": [
+        "MIT",
+        "CC-BY-4.0"
+      ],
+      "repo": "https://github.com/LutheranInstitute/opensourceware",
+      "url": "https://lutheraninstitute.github.io/opensourceware/",
+      "file": "registry/ae-0000.json",
+      "approved_by_principal": false
+    },
+    {
+      "code": "æ+0001",
+      "name": "AE DUDE MARK",
+      "kind": "mark",
+      "status": "provisional",
+      "licenses": [
+        "MIT",
+        "CC-BY-4.0"
+      ],
+      "repo": "https://github.com/LutheranInstitute/ae-dude",
+      "url": "https://lutheraninstitute.github.io/ae-dude/",
+      "file": "registry/ae-0001.json",
+      "approved_by_principal": false
+    },
+    {
+      "code": "æ+0002",
+      "name": "SALA AE://MOTION_PICTURES",
+      "kind": "site",
+      "status": "provisional",
+      "licenses": [
+        "GPL-3.0-or-later",
+        "CC-BY-SA-4.0"
+      ],
+      "repo": "https://github.com/LutheranInstitute/molt-photos",
+      "url": "https://lutheraninstitute.github.io/molt-photos/",
+      "file": "registry/ae-0002.json",
+      "approved_by_principal": false
+    },
+    {
+      "code": "æ+0003",
+      "name": "FILM #OPENSOURCESINCE1517",
+      "kind": "film",
+      "status": "provisional",
+      "licenses": [
+        "CC-BY-4.0",
+        "GPL-3.0-or-later"
+      ],
+      "repo": "https://github.com/LutheranInstitute/molt-photos",
+      "url": "https://lutheraninstitute.github.io/molt-photos/films/opensourcesince1517-es/",
+      "file": "registry/ae-0003.json",
+      "approved_by_principal": false
+    },
+    {
+      "code": "æ+0004",
+      "name": "TINY-VOCA-LATAM",
+      "kind": "model",
+      "status": "provisional",
+      "licenses": [
+        "GPL-3.0-or-later"
+      ],
+      "repo": "https://github.com/LutheranInstitute/tiny-voca-latam",
+      "url": "https://lutheraninstitute.github.io/tiny-voca-latam/web/",
+      "file": "registry/ae-0004.json",
+      "approved_by_principal": false
+    }
+  ]
+}

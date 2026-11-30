@@ -1,0 +1,87 @@
+{
+  "$schema": "../schema/ae.osw.entry-0.1.json",
+  "code": "æ+0003",
+  "name": "FILM #OPENSOURCESINCE1517",
+  "aliases": [
+    "#opensourcesince1517",
+    "De 95 tesis en una puerta a una licencia que suma libertades"
+  ],
+  "kind": "film",
+  "summary": {
+    "es": "Película de 59.7 s, es-419 con subtítulos ES/EN: de las 95 tesis (1517) a open source (1998) y al registro OPENSOURCEWARE.",
+    "en": "59.7 s film in es-419 with ES/EN captions: from the 95 theses (1517) to open source (1998) to the OPENSOURCEWARE registry."
+  },
+  "repo": "https://github.com/LutheranInstitute/molt-photos",
+  "url": "https://lutheraninstitute.github.io/molt-photos/films/opensourcesince1517-es/",
+  "licenses": [
+    {
+      "spdx": "CC-BY-4.0",
+      "applies_to": "the film (video, posters, captions, script, music) — chosen by Yael: «más libre»"
+    },
+    {
+      "spdx": "GPL-3.0-or-later",
+      "applies_to": "the code that renders it (tools/film_1517.py)"
+    }
+  ],
+  "authors": [
+    {
+      "name": "Yael Méndez",
+      "role": "author · principal",
+      "url": "https://github.com/MYaelMendez"
+    },
+    {
+      "name": "Lutheran Institute (Instituto Luterano Latinoamericano)",
+      "role": "publisher",
+      "url": "https://github.com/LutheranInstitute"
+    },
+    {
+      "name": "wætz (tiny-voca-latam F2)",
+      "role": "voice"
+    },
+    {
+      "name": "Asimov (tiny-voca-latam M2)",
+      "role": "voice"
+    }
+  ],
+  "attribution": "#opensourcesince1517 · Yael Méndez · Lutheran Institute (CC BY 4.0)",
+  "upstream": [
+    {
+      "name": "æ dude (æ+0001)",
+      "spdx": "CC-BY-4.0",
+      "url": "https://github.com/LutheranInstitute/ae-dude"
+    },
+    {
+      "name": "tiny-voca-latam (æ+0004)",
+      "spdx": "GPL-3.0-or-later",
+      "url": "https://github.com/LutheranInstitute/tiny-voca-latam"
+    }
+  ],
+  "created": "2026-11-30",
+  "registered": "2026-11-30",
+  "status": "provisional",
+  "provenance": {
+    "repo": "https://github.com/LutheranInstitute/molt-photos",
+    "ref": "main",
+    "commit": "c6ca574696818d8b2289a8601e63b1135857e4ef",
+    "observed": "2026-11-30",
+    "files": [
+      {
+        "path": "films/opensourcesince1517-es/video.mp4",
+        "sha256": "a19fd12a84b2661341d99a3b69d84c757ef9900582c1fff63533732b16f98015",
+        "git_blob": "388e60086611cd2cef995b4217bffdc8d33a2efd"
+      },
+      {
+        "path": "films/opensourcesince1517-es/manifest.json",
+        "sha256": "e8feaf60767d7f23be0e0f9912a24bf97a59ff35b6a2a7955f245d8be372fcf8",
+        "git_blob": "991cff3ebcfaf4a9cc19864be383d3eaa73aa9af"
+      },
+      {
+        "path": "films/opensourcesince1517-es/poster.png",
+        "sha256": "823ed0dab4e07dd19b17de935c6d3bfa65f813f0396bc5bf7d9bcf398946ea81",
+        "git_blob": "1a3e3abce53b279804ddd84312df8eda8010cd27"
+      }
+    ],
+    "note": "video.mp4 SHA-256 equals the one in the film's own manifest.json."
+  },
+  "approved_by_principal": false
+}

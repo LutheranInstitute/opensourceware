@@ -1,0 +1,50 @@
+{
+  "$schema": "../schema/ae.osw.entry-0.1.json",
+  "code": "æ+0000",
+  "name": "OPENSOURCEWARE REGISTRY",
+  "aliases": [
+    "registro OPENSOURCEWARE",
+    "the Unicode of #opensourceware"
+  ],
+  "kind": "registry",
+  "summary": {
+    "es": "El registro mismo: cada obra abierta recibe un código æ estable, un manifiesto y su licencia.",
+    "en": "The registry itself: each open work gets a stable æ code, a manifest and its license."
+  },
+  "repo": "https://github.com/LutheranInstitute/opensourceware",
+  "url": "https://lutheraninstitute.github.io/opensourceware/",
+  "licenses": [
+    {
+      "spdx": "MIT",
+      "applies_to": "code (tools/, index.html, workflow)"
+    },
+    {
+      "spdx": "CC-BY-4.0",
+      "applies_to": "documents and registry data (README*, SPEC.md, HISTORY.md, schema/, registry/)"
+    }
+  ],
+  "authors": [
+    {
+      "name": "Yael Méndez",
+      "role": "author · principal",
+      "url": "https://github.com/MYaelMendez"
+    },
+    {
+      "name": "Lutheran Institute (Instituto Luterano Latinoamericano)",
+      "role": "publisher",
+      "url": "https://github.com/LutheranInstitute"
+    }
+  ],
+  "attribution": "OPENSOURCEWARE Registry · Yael Méndez · Lutheran Institute (CC BY 4.0)",
+  "created": "2026-11-30",
+  "registered": "2026-11-30",
+  "status": "provisional",
+  "provenance": {
+    "repo": "https://github.com/LutheranInstitute/opensourceware",
+    "ref": "main",
+    "commit": null,
+    "observed": "2026-11-30",
+    "note": "Self-referential: the registry cannot name its own commit inside itself; see the repository history."
+  },
+  "approved_by_principal": false
+}

@@ -1,0 +1,26 @@
+name: validate registry
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: validate (schema, codes, index)
+        if: github.event_name != 'pull_request'
+        run: python3 tools/validate.py
+      - name: validate + stability against the base branch
+        if: github.event_name == 'pull_request'
+        run: python3 tools/validate.py --base "origin/${{ github.base_ref }}"
