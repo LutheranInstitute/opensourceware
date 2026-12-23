@@ -15,7 +15,8 @@ Checks
   5. each code sits in an allocated block; from æ+0100 on, its kind matches the block
   6. license ids are known SPDX ids; status "stable" needs approved_by_principal: true
   7. with --base: no code removed or reassigned, kind never changes, aliases only grow,
-     a stable name never changes, status never moves backwards
+     a stable name never changes, status never moves backwards,
+     recorded release evidence is never removed or rewritten
 """
 import json, os, re, subprocess, sys
 
@@ -135,6 +136,12 @@ def main(argv):
         for up in e.get("upstream", []):
             if up.get("spdx") not in SPDX:
                 errs.append(f"{code}: upstream {up.get('name')!r} has unknown SPDX id {up.get('spdx')!r}")
+        tags = [r.get("tag") for r in e.get("releases", [])]
+        if len(set(tags)) != len(tags):
+            errs.append(f"{code}: duplicate release tag")
+        for rel in e.get("releases", []):
+            if rel.get("tag") and rel.get("url") and e.get("repo") and not rel["url"].startswith(e["repo"]):
+                errs.append(f"{code}: release {rel['tag']} url is not in the entry's repo")
         if e.get("status") == "stable" and e.get("approved_by_principal") is not True:
             errs.append(f"{code}: status 'stable' requires approved_by_principal: true (Evidence ≠ Authority)")
 
@@ -180,6 +187,10 @@ def main(argv):
                 errs.append(f"{code}: aliases removed — aliases only grow")
             if o.get("status") == "stable" and e.get("name") != o.get("name"):
                 errs.append(f"{code}: stable name changed — add an alias instead")
+            new_rel = {r.get("tag"): r for r in e.get("releases", [])}
+            for r in o.get("releases", []):
+                if new_rel.get(r.get("tag")) != r:
+                    errs.append(f"{code}: release {r.get('tag')} removed or rewritten — release evidence only grows")
             if STATUS_RANK.get(e.get("status"), 0) < STATUS_RANK.get(o.get("status"), 0):
                 errs.append(f"{code}: status moved backwards {o.get('status')} -> {e.get('status')}")
         print(f"stability: compared {len(old)} entr{'y' if len(old)==1 else 'ies'} against {base}")

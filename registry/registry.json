@@ -3,7 +3,7 @@
   "name": "OPENSOURCEWARE REGISTRY",
   "spec": "SPEC.md",
   "version": "0.1-draft",
-  "updated": "2026-11-30",
+  "updated": "2026-12-23",
   "blocks": [
     {
       "first": "æ+0000",
@@ -139,6 +139,19 @@
       "repo": "https://github.com/LutheranInstitute/tiny-voca-latam",
       "url": "https://lutheraninstitute.github.io/tiny-voca-latam/web/",
       "file": "registry/ae-0004.json",
+      "approved_by_principal": false
+    },
+    {
+      "code": "æ+0300",
+      "name": "AXIOMA",
+      "kind": "software",
+      "status": "provisional",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "repo": "https://github.com/LutheranInstitute/axioma",
+      "url": "https://github.com/LutheranInstitute/axioma/releases/tag/v0.3.2",
+      "file": "registry/ae-0300.json",
       "approved_by_principal": false
     }
   ]

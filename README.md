@@ -29,6 +29,7 @@ El registro no es dueño de las obras. Solo las nombra, para siempre.
 | `æ+0002` | sala æ://motion_pictures · [molt-photos](https://github.com/LutheranInstitute/molt-photos) | GPL-3.0-or-later · CC-BY-SA-4.0 |
 | `æ+0003` | película [#opensourcesince1517](https://lutheraninstitute.github.io/molt-photos/films/opensourcesince1517-es/) | CC-BY-4.0 · GPL-3.0-or-later (código) |
 | `æ+0004` | [tiny-voca-latam](https://github.com/LutheranInstitute/tiny-voca-latam) | GPL-3.0-or-later |
+| `æ+0300` | [Axioma](https://github.com/LutheranInstitute/axioma) · evidencia de release v0.2.6, v0.3.2 | Apache-2.0 |
 
 Todas las entradas están en estado **provisional** y con `approved_by_principal: false` hasta que Yael las apruebe.
 

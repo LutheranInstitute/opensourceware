@@ -1,0 +1,139 @@
+{
+  "$schema": "../schema/ae.osw.entry-0.1.json",
+  "code": "æ+0300",
+  "name": "AXIOMA",
+  "aliases": [
+    "axioma",
+    "æ · agentic neuron",
+    "Axioma · Sovereign Host"
+  ],
+  "kind": "software",
+  "summary": {
+    "es": "Neurona agéntica (æ): núcleo firmado en Rust→WASM (célula + tejido Neuromitosis, congelado en 0.2.6) y un host soberano de referencia (0.3.2) donde la autoridad humana (HUMAN://ROOT) se prueba fuera del host. Prototipo de investigación.",
+    "en": "Agentic neuron (æ): a signed Rust→WASM core (cell + Neuromitosis tissue, frozen at 0.2.6) and a reference sovereign host (0.3.2) where human authority (HUMAN://ROOT) is proven outside the host. Research prototype."
+  },
+  "repo": "https://github.com/LutheranInstitute/axioma",
+  "url": "https://github.com/LutheranInstitute/axioma/releases/tag/v0.3.2",
+  "licenses": [
+    {
+      "spdx": "Apache-2.0",
+      "applies_to": "the repository (core, host, tests, receipts)"
+    }
+  ],
+  "authors": [
+    {
+      "name": "Yael Méndez",
+      "role": "author · principal",
+      "url": "https://github.com/MYaelMendez"
+    },
+    {
+      "name": "Lutheran Institute (Instituto Luterano Latinoamericano)",
+      "role": "publisher",
+      "url": "https://github.com/LutheranInstitute"
+    }
+  ],
+  "attribution": "Axioma · Yael Méndez · Instituto Luterano Latinoamericano · Apache-2.0",
+  "created": "2026-12-23",
+  "registered": "2026-12-23",
+  "status": "provisional",
+  "provenance": {
+    "repo": "https://github.com/LutheranInstitute/axioma",
+    "ref": "v0.3.2",
+    "commit": "69d020266b650e87d01cc83bb8f8adc6813dbe92",
+    "observed": "2026-12-23",
+    "files": [
+      {
+        "path": "LICENSE",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+      },
+      {
+        "path": "src/lib.rs",
+        "sha256": "be474158661e208bf8154a80c9ce31e6b8c97c899dc9db716631a77b0c1b4332",
+        "git_blob": "6ccff563951aa054cf9e924296c50b147e8bf737"
+      },
+      {
+        "path": "src/tissue.rs",
+        "sha256": "ce0fe1d59a5e4d28ff37892632ffbd012a89f1922f6e1e77bf19e6bb6cc07ebc",
+        "git_blob": "4eb053725dfff0af1263cb5fea8ef5db49c7ffcf"
+      }
+    ],
+    "note": "src/lib.rs and src/tissue.rs are the frozen core 0.2.6; the same sha256 values are checked by CI on every run, and they are identical at v0.2.6 and v0.3.2."
+  },
+  "releases": [
+    {
+      "tag": "v0.2.6",
+      "commit": "3db17159371a02ab4f9c840853989609dad51b10",
+      "published": "2026-12-23",
+      "prerelease": true,
+      "url": "https://github.com/LutheranInstitute/axioma/releases/tag/v0.2.6",
+      "statement": "Behavior verified; bit reproducibility open.",
+      "evidence": [
+        {
+          "kind": "ci",
+          "url": "https://github.com/LutheranInstitute/axioma/actions/runs/51359458356",
+          "commit": "3db17159371a02ab4f9c840853989609dad51b10",
+          "result": "pass",
+          "measured": {
+            "core_native_tests": "52/52 (Linux, Windows)",
+            "core_wasm_tests": "58/58 (Linux, Windows)",
+            "typescript_strict": "pass",
+            "cargo_deny_licenses": "pass"
+          }
+        },
+        {
+          "kind": "receipt",
+          "url": "https://github.com/LutheranInstitute/axioma/blob/3db17159371a02ab4f9c840853989609dad51b10/receipts/0.2.6-ci.json",
+          "commit": "3db17159371a02ab4f9c840853989609dad51b10",
+          "result": "partial",
+          "note": "WASM sha256 differs per host (Linux, Windows, local aarch64): behavior matches, bytes do not."
+        }
+      ],
+      "open": [
+        "WASM build not bit-reproducible across hosts (likely embedded paths)",
+        "key custody, revocation and RFC 8785 canonical JSON not done"
+      ]
+    },
+    {
+      "tag": "v0.3.2",
+      "commit": "69d020266b650e87d01cc83bb8f8adc6813dbe92",
+      "published": "2026-12-23",
+      "prerelease": true,
+      "url": "https://github.com/LutheranInstitute/axioma/releases/tag/v0.3.2",
+      "statement": "Research prerelease: Sovereign Host with freshness proven outside the host and a guarantee the human chooses (on_accept lease or every_step with at most one in-flight step). Core unchanged.",
+      "evidence": [
+        {
+          "kind": "ci",
+          "url": "https://github.com/LutheranInstitute/axioma/actions/runs/51392852872",
+          "commit": "69d020266b650e87d01cc83bb8f8adc6813dbe92",
+          "result": "pass",
+          "measured": {
+            "core_native_tests": "52/52 (Linux, Windows)",
+            "core_wasm_tests": "58/58 (Linux, Windows)",
+            "host_demo_checks": "44/44 (Linux, Windows)",
+            "host_tests": "6/6 (Linux, Windows)",
+            "cargo_deny_licenses": "pass",
+            "frozen_core_sha256": "match"
+          },
+          "note": "Run on the tagged commit. Includes h5 (brand-new host with an old checkpoint does not execute) and h6 (every_step in-flight bound is one step)."
+        },
+        {
+          "kind": "review",
+          "url": "https://github.com/LutheranInstitute/axioma/pull/1",
+          "commit": "c47d6cf471ebabb4fb8a5d05ce88df3acf66d4b4",
+          "result": "partial",
+          "note": "The principal's source review of c47d6cf (given to the agent, not posted on the PR) found one gap: under every_step, an attestation obtained just before the handoff can be used once after it. Fixed in ffbb848 (documented bound + regression h6), merged as 69d0202; the principal confirmed the merged CI on 2026-12-23."
+        }
+      ],
+      "open": [
+        "fixed public TEST keys only; no real HUMAN://ROOT device signer",
+        "no production revocation, transparency log or second witness",
+        "MCP and tool execution not wired",
+        "WASM bit reproducibility still open",
+        "version 0.3.0 failed the brand-new-host test and was never tagged"
+      ]
+    }
+  ],
+  "approved_by_principal": false,
+  "notes": "First release-evidence entry. Evidence ≠ Authority: the CI runs and the review inform; Yael Méndez decides approval and stability."
+}
