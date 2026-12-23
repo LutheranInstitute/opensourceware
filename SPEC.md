@@ -23,7 +23,7 @@ The model is the Unicode Consortium's [Character Encoding Stability Policies](ht
 3. **Never removed.** Entries are not deleted from the registry.
 4. **The kind never changes.** A work registered as a `film` stays a `film`.
 5. **Names.** While `provisional`, the formal name may be corrected. Once `stable`, the formal name never changes; a better or corrected name is added as an **alias**.
-6. **Aliases only grow.** An alias, once added, is not changed or removed.
+6. **Aliases only grow.** An alias, once added, is not changed or removed. The same holds for **release evidence**: a recorded release is never removed or rewritten; a later finding is a new release or a note in a new row.
 7. **Status only moves forward:** `provisional` → `stable` → `deprecated` (or `provisional` → `deprecated`).
 8. **Licenses already granted are never revoked.** An entry may record additional licenses; it never records the withdrawal of a freedom already granted under a recognized license.
 
@@ -66,6 +66,7 @@ JSON Schema: [`schema/ae.osw.entry-0.1.json`](schema/ae.osw.entry-0.1.json).
 | `status` | yes | `provisional` · `stable` · `deprecated` |
 | `provenance` | yes | `{ repo, ref, commit (40-hex or null if self-referential), observed, files: [{ path, sha256, git_blob? }], note }` |
 | `approved_by_principal` | yes | `true` only after Yael Méndez approves |
+| `releases` | no | **release evidence**: one row per published release — `tag`, the exact `commit`, `published`, `prerelease`, `url`, a one-line `statement` (what the release claims), `evidence` (each `{kind: ci·receipt·review·hash, url, commit, result: pass·fail·partial, measured?, note?}`) and `open` (what it does **not** claim). Rows only grow; a recorded release is never rewritten (§3, enforced by `--base`). |
 | `notes` | no | free text |
 
 `registry/registry.json` is the index: the block table plus one row per entry (`code`, `name`, `kind`, `status`, `licenses`, `repo`, `url`, `file`, `approved_by_principal`), which must match the entry files exactly.
@@ -86,5 +87,6 @@ This is `ae.osw.entry 0.1`. A later schema version may add fields; it will not c
 - **Nombres:** mientras es `provisional` se puede corregir; ya `stable`, el nombre no cambia: se agrega un **alias**. Los alias solo crecen.
 - **Estados:** `provisional` → `stable` → `deprecated`, nunca hacia atrás.
 - **Bloques:** `æ+0000`–`æ+00FF` bloque fundacional (registro y marcas, y las obras fundadoras); desde `æ+0100`, por tipo (sitios, películas, software, modelos y datos, cursos, documentos).
+- **Evidencia de release:** cada versión publicada queda con su commit exacto, las pruebas medidas sobre ese commit y lo que **no** promete. Solo crece; nunca se reescribe. La evidencia informa; Yael decide.
 - **Gobierno:** cualquiera propone por pull request; la evidencia informa; **Yael decide** (`approved_by_principal`). Evidence ≠ Authority: el humano es la raíz.
 - Es un **borrador** (v0.1); las reglas de estabilidad valen desde ya.

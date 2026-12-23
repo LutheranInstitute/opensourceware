@@ -138,6 +138,18 @@ footer p{margin:6px 0}
       if(p.commit&&p.repo){c=link(p.repo+"/commit/"+p.commit,p.ref+" @ "+p.commit.slice(0,12));c.title=p.commit;c.className="mono";}else{c=el("span",null,p.ref+" · "+(p.note||"self"));}
       dd(dl,"procedencia",c);
       (p.files||[]).forEach(function(f){dd(dl,"sha-256 · "+f.path,el("code",null,f.sha256.slice(0,32)+"\n"+f.sha256.slice(32)));});
+      (e.releases||[]).forEach(function(r){
+        var w=el("div");
+        var h=link(r.url,r.tag+(r.prerelease?" · prerelease":"")+" · "+r.published);w.appendChild(h);
+        w.appendChild(el("p",null,r.statement));
+        (r.evidence||[]).forEach(function(v){
+          var m=v.measured?Object.keys(v.measured).map(function(k){return k.replace(/_/g," ")+": "+v.measured[k];}).join("\n"):"";
+          var row=el("p","meta");row.appendChild(link(v.url,"✓ ".replace("✓",v.result==="pass"?"✓":v.result==="fail"?"✗":"◐")+v.kind+" · "+v.result+" · @"+v.commit.slice(0,7)));
+          if(m)row.appendChild(el("span",null,"\n"+m));if(v.note)row.appendChild(el("span",null,"\n"+v.note));w.appendChild(row);
+        });
+        if(r.open&&r.open.length)w.appendChild(el("p","meta","no promete: "+r.open.join(" · ")));
+        dd(dl,"evidencia de release",w);
+      });
       dd(dl,"aprobado por Yael",e.approved_by_principal?"sí":"todavía no (provisional)");
       Array.prototype.forEach.call(dl.querySelectorAll("dd"),function(d){d.style.whiteSpace="pre-line";});
       box.appendChild(dl);

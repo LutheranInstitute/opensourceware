@@ -29,6 +29,7 @@ The registry does not own the works. It only names them, for good.
 | `æ+0002` | æ://motion_pictures film room · [molt-photos](https://github.com/LutheranInstitute/molt-photos) | GPL-3.0-or-later · CC-BY-SA-4.0 |
 | `æ+0003` | film [#opensourcesince1517](https://lutheraninstitute.github.io/molt-photos/films/opensourcesince1517-es/) | CC-BY-4.0 · GPL-3.0-or-later (code) |
 | `æ+0004` | [tiny-voca-latam](https://github.com/LutheranInstitute/tiny-voca-latam) | GPL-3.0-or-later |
+| `æ+0300` | [Axioma](https://github.com/LutheranInstitute/axioma) · release evidence v0.2.6, v0.3.2 | Apache-2.0 |
 
 Every entry is **provisional** with `approved_by_principal: false` until Yael approves it.
 
