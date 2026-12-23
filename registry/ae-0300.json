@@ -72,18 +72,19 @@
         {
           "kind": "ci",
           "url": "https://github.com/LutheranInstitute/axioma/actions/runs/51359458356",
-          "commit": "3db17159371a02ab4f9c840853989609dad51b10",
+          "commit": "a0f26970abb7b3400a59bfad2322423cbba0d0e9",
           "result": "pass",
           "measured": {
             "core_native_tests": "52/52 (Linux, Windows)",
             "core_wasm_tests": "58/58 (Linux, Windows)",
             "typescript_strict": "pass",
             "cargo_deny_licenses": "pass"
-          }
+          },
+          "note": "Run on a0f2697. The release commit 3db1715 differs from it only in README.md and receipts/0.2.6-ci.json (the receipt of this run, which records commit a0f2697)."
         },
         {
           "kind": "receipt",
-          "url": "https://github.com/LutheranInstitute/axioma/blob/3db17159371a02ab4f9c840853989609dad51b10/receipts/0.2.6-ci.json",
+          "url": "https://github.com/LutheranInstitute/axioma/blob/v0.2.6/receipts/0.2.6-ci.json",
           "commit": "3db17159371a02ab4f9c840853989609dad51b10",
           "result": "partial",
           "note": "WASM sha256 differs per host (Linux, Windows, local aarch64): behavior matches, bytes do not."
@@ -122,10 +123,11 @@
           "url": "https://github.com/LutheranInstitute/axioma/pull/1",
           "commit": "c47d6cf471ebabb4fb8a5d05ce88df3acf66d4b4",
           "result": "partial",
-          "note": "The principal's source review of c47d6cf (given to the agent, not posted on the PR) found one gap: under every_step, an attestation obtained just before the handoff can be used once after it. Fixed in ffbb848 (documented bound + regression h6), merged as 69d0202; the principal confirmed the merged CI on 2026-12-23."
+          "note": "Agent source review of c47d6cf: under every_step, an attestation obtained just before the handoff can be used once after it. Not eliminated: the one-step bound is documented (host/README.md, 'In-flight bound') and tested (h6 + two demo checks) in ffbb848, merged as 69d0202."
         }
       ],
       "open": [
+        "every_step in-flight window: at most one previously authorized step can complete after authority moves (bounded and tested, not eliminated)",
         "fixed public TEST keys only; no real HUMAN://ROOT device signer",
         "no production revocation, transparency log or second witness",
         "MCP and tool execution not wired",
